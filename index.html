@@ -173,6 +173,12 @@ p{margin:0}
 .chips span{font-size:14px;background:var(--cream);border-radius:999px;padding:4px 12px}
 .chips.warn span{background:rgba(165,84,58,.1);color:var(--warn)}
 
+.lpg{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lpg figure{margin:0;display:flex;flex-direction:column;gap:6px}
+.lpg img{border-radius:12px;border:1px solid rgba(46,38,32,.1);aspect-ratio:16/10;object-fit:cover;object-position:top}
+.lpg figcaption{font-size:12px;color:var(--earth)}
+@media (max-width:900px){.lpg{grid-template-columns:1fr 1fr}}
+
 /* reels */
 .chart{background:var(--cream);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:7px}
 .bar{display:grid;grid-template-columns:minmax(0,180px) 1fr 58px;gap:10px;align-items:center;font-size:13px}
@@ -440,9 +446,16 @@ td s{color:var(--warn);text-decoration-thickness:1px}
     <h2>הסיבה שגוגל לא מכיר אותך</h2>
     <p class="lead">חיפשנו ״איב אוחיון יוגה״ וגם באנגלית: אין אתר, אין דף עסק ואין פרופיל נוסף. בלי דף, הורה שמחפש ״יוגה לילדים ליום הולדת״ לא יגיע אלייך. בנינו לך דף שלם בשפה החדשה, רק עם תמונות וסרטונים אמיתיים שלך.</p>
     <div class="lp">
-      <img class="wide" src="c2/lp_desk.jpg" alt="ראש דף הנחיתה במחשב">
-      <img src="c2/lp_mob_s.jpg" alt="דף הנחיתה בטלפון">
-      <img src="c2/lp_mob2_s.jpg" alt="רצועת הכנרת בדף הנחיתה בטלפון">
+      <img class="wide" src="c2/lp_desk.jpg" alt="המסך הראשון: סרטון אמיתי בתוך הקשת">
+      <img src="c2/lp_mob_s.jpg" alt="המסך הראשון בטלפון">
+      <img src="c2/lp_mob2_s.jpg" alt="ארבע דרכים להיפגש בטלפון">
+    </div>
+    <div class="lpg">
+      <figure><img src="c2/lp_sig.jpg" alt=""><figcaption>רגע הגלילה: קשת אחת, ארבעה עולמות</figcaption></figure>
+      <figure><img src="c2/lp_sig_end.jpg" alt=""><figcaption>בסוף הקשת נפתחת למסך מלא</figcaption></figure>
+      <figure><img src="c2/lp_kids.jpg" alt=""><figcaption>פרק הילדים, כמו אלבום</figcaption></figure>
+      <figure><img src="c2/lp_bride.jpg" alt=""><figcaption>לפני החופה, באור נרות</figcaption></figure>
+      <figure><img src="c2/lp_form.jpg" alt=""><figcaption>״אז מה בא לך ליצור?״ טופס פנייה</figcaption></figure>
     </div>
     <a class="btn" href="landing/index.html" target="_blank" rel="noopener">לפתוח את הדף המלא <i>←</i></a>
     <div class="two stackm">
