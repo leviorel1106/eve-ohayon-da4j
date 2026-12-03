@@ -1,0 +1,576 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>איב אוחיון · דוח נוכחות דיגיטלית</title>
+<meta name="robots" content="noindex,nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bellefair&family=Assistant:wght@300;400;600;700&display=swap">
+<style>
+/* Layout: Eve's own brand (arch mark, cream/sand/sage/olive/earth, Bellefair + Assistant). Single light theme on purpose: it is her brand world. Evidence first, then the new version, then the plan. */
+:root{
+  --cream:#f0e8db; --paper:#f7f2ea; --sand:#c9b49d; --sage:#a6a58b; --olive:#857f60; --earth:#695747; --ink:#2e2620;
+  --warn:#a5543a; --ok:#5f6b3f;
+  --f-disp:"Bellefair","Frank Ruhl Libre",Georgia,serif;
+  --f-body:"Assistant","Segoe UI",Arial,sans-serif;
+  --ease:cubic-bezier(.32,.72,0,1);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{overflow-x:clip}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:17px;line-height:1.7;direction:rtl;-webkit-font-smoothing:antialiased;
+  padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+img{max-width:100%;display:block}
+h1,h2,h3{font-family:var(--f-disp);font-weight:400;margin:0;line-height:1.08;text-wrap:balance}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-block:26px 90px;display:flex;flex-direction:column;gap:clamp(80px,11vw,140px)}
+.eyebrow{display:inline-flex;align-self:flex-start;font-size:12px;letter-spacing:.2em;font-weight:600;color:var(--olive);border:1px solid rgba(133,127,96,.38);border-radius:999px;padding:4px 14px}
+.sec{display:flex;flex-direction:column;gap:26px}
+.sec>h2{font-size:clamp(38px,5.4vw,66px)}
+.lead{font-size:clamp(17px,1.8vw,20px);color:var(--earth);max-width:60ch}
+.muted{color:var(--earth)}
+.small{font-size:14px;color:var(--earth)}
+.tag{align-self:flex-start;font-size:12px;font-weight:600;letter-spacing:.04em;padding:3px 12px;border-radius:999px}
+.tag.now{background:rgba(165,84,58,.1);color:var(--warn)}
+.tag.new{background:rgba(95,107,63,.12);color:var(--ok)}
+.shell{background:rgba(46,38,32,.04);border:1px solid rgba(46,38,32,.06);border-radius:30px;padding:8px}
+.core{background:var(--paper);border-radius:23px;padding:clamp(18px,3vw,30px);display:flex;flex-direction:column;gap:16px;min-width:0;height:100%}
+.core.cream{background:var(--cream)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.two>*,.anno>*,.brandrow>*,.hero>*{min-width:0}
+.ig{min-width:0;overflow-wrap:anywhere}
+
+/* top */
+.top{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:12px}
+.logo svg{width:26px;height:36px}
+.logo b{font-family:var(--f-disp);font-weight:400;font-size:26px;letter-spacing:.02em}
+.logo span{display:block;font-size:11px;letter-spacing:.24em;color:var(--olive)}
+.top .by{font-size:13px;color:var(--earth)}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:center}
+.hero h1{font-size:clamp(44px,6.6vw,92px);margin-top:18px}
+.hero h1 em{font-style:normal;color:var(--olive)}
+.hero .lead{margin-top:22px}
+.arch{border-radius:999px 999px 26px 26px;overflow:hidden;aspect-ratio:1/1.12;background:var(--sand);box-shadow:0 40px 70px -40px rgba(46,38,32,.5)}
+.arch img{width:100%;height:100%;object-fit:cover;object-position:40% 55%}
+.hero .note{margin-top:10px;font-size:12px;color:var(--olive);text-align:center}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{background:var(--cream);border-radius:24px;padding:22px;display:flex;flex-direction:column;gap:6px}
+.stat b{font-family:var(--f-disp);font-weight:400;font-size:clamp(40px,4.6vw,58px);line-height:1;font-variant-numeric:tabular-nums}
+.stat span{font-size:14px;color:var(--earth)}
+.stat.dark{background:var(--olive);color:var(--paper)}.stat.dark span{color:var(--cream)}
+
+/* heart line */
+.heart{background:var(--ink);color:var(--paper);border-radius:999px 999px 34px 34px;padding:clamp(90px,12vw,140px) clamp(22px,6vw,80px) clamp(40px,6vw,64px);text-align:center;display:flex;flex-direction:column;gap:20px;align-items:center}
+.heart h2{font-size:clamp(34px,4.8vw,62px);max-width:20ch}
+.heart p{color:var(--sand);max-width:56ch}
+.heart .src{font-size:13px;color:var(--sage)}
+.svcs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;width:100%;margin-top:18px;text-align:right}
+.svc{background:rgba(247,242,234,.06);border:1px solid rgba(247,242,234,.1);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.svc img{aspect-ratio:1/1;object-fit:cover;width:100%}
+.svc div{padding:14px 16px 18px;display:flex;flex-direction:column;gap:6px}
+.svc h3{font-size:22px}
+.svc q{font-size:13px;color:var(--sand);quotes:"״" "״"}
+.svc .st{font-size:12px;font-weight:700}
+.svc .st.no{color:#e0a184}.svc .st.yes{color:#c7cf9f}
+
+/* annotated */
+.anno{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;align-items:start}
+.shot{position:relative;border-radius:20px;overflow:hidden;background:#fff;border:1px solid rgba(46,38,32,.08)}
+.shot img{width:100%}
+.pin{position:absolute;width:28px;height:28px;border-radius:50%;background:var(--olive);color:#fff;font-weight:700;font-size:14px;display:grid;place-items:center;transform:translate(50%,-50%);box-shadow:0 0 0 3px #fff}
+.issues{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;counter-reset:n}
+.issues li{display:grid;grid-template-columns:28px 1fr;gap:12px}
+.issues li::before{counter-increment:n;content:counter(n);width:28px;height:28px;border-radius:50%;background:var(--cream);display:grid;place-items:center;font-weight:700;font-size:13px;color:var(--olive)}
+.issues b{display:block}
+.issues span{color:var(--earth);font-size:15px}
+
+/* ig mock */
+.ig{background:#fff;color:#111;border-radius:18px;padding:16px;font-family:-apple-system,"Segoe UI",Assistant,Arial,sans-serif;font-size:14px;line-height:1.45;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(46,38,32,.08)}
+.ig .row{display:flex;gap:14px;align-items:center}
+.ig .av{width:78px;height:78px;border-radius:50%;object-fit:cover;flex:none}
+.ig .nm{font-weight:700;font-size:15px}
+.ig .cat{color:#737373;font-size:13px}
+.ig .igbio{white-space:pre-line}
+.ig .lnk{color:#00376b;font-weight:600}
+.ig .btns{display:flex;gap:6px}
+.ig .btns span{flex:1;text-align:center;background:#efefef;border-radius:8px;padding:6px 4px;font-weight:600;font-size:13px}
+.ig .hl{display:flex;gap:8px;overflow:hidden;padding-top:4px}
+.ig .hl div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;flex:none;width:62px;text-align:center}
+.ig .hl img{width:58px;height:58px;border-radius:50%;border:1px solid #ddd;padding:2px;background:#fff}
+
+/* bios */
+.bios{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.bio{background:var(--cream);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.bio pre{margin:0;font-family:var(--f-body);font-size:15px;white-space:pre-wrap;line-height:1.6}
+.bio .h{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.bio .h b{font-size:14px}
+.bio.rec{background:var(--olive);color:var(--paper)}
+.copy{font:inherit;font-size:13px;font-weight:600;border:0;border-radius:999px;padding:5px 14px;background:var(--ink);color:var(--paper);cursor:pointer}
+.bio.rec .copy{background:var(--paper);color:var(--ink)}
+.copy:focus-visible{outline:2px solid var(--olive);outline-offset:2px}
+
+/* profile options */
+.opts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.opt{display:flex;flex-direction:column;gap:10px}
+.opt .ph{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:4/5;background:var(--sand)}
+.opt .ph img{width:100%;height:100%;object-fit:cover}
+.opt .mini{position:absolute;bottom:10px;left:10px;width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid #fff;box-shadow:0 6px 14px rgba(0,0,0,.25)}
+.opt .mini img{width:100%;height:100%;object-fit:cover}
+.opt b{font-size:15px}
+.opt span{font-size:13px;color:var(--earth)}
+.yoga{display:grid;grid-template-columns:1.4fr 1.4fr 1fr;gap:12px}
+.yoga figure{margin:0;display:flex;flex-direction:column;gap:8px}
+.yoga img{border-radius:20px;width:100%;aspect-ratio:var(--ar);object-fit:cover}
+.yoga figcaption{font-size:13px;color:var(--earth)}
+.quote{font-family:var(--f-disp);font-size:clamp(26px,3vw,36px);line-height:1.2;border-right:3px solid var(--sand);padding-right:18px;max-width:30ch}
+
+/* covers */
+.covers{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;text-align:center}
+.covers figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px}
+.covers img{width:100%;max-width:110px;border-radius:50%}
+
+/* brand */
+.brandrow{display:grid;grid-template-columns:1.2fr 1fr;gap:16px}
+.logos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.lg{border-radius:22px;padding:26px 18px;display:flex;align-items:center;justify-content:center;gap:14px;min-height:150px}
+.lg svg{width:40px;height:56px;flex:none}
+.lg .wm{display:flex;flex-direction:column;gap:2px;direction:ltr;align-items:flex-start}
+.lg .wm b{font-family:var(--f-disp);font-weight:400;font-size:30px;line-height:1}
+.lg .wm span{font-family:var(--f-disp);font-size:17px;direction:rtl}
+.lg.l{background:var(--cream);color:var(--ink)} .lg.d{background:var(--ink);color:var(--paper)} .lg.o{background:var(--olive);color:var(--paper)} .lg.s{background:var(--sand);color:var(--ink)}
+.palette{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.sw{border-radius:18px;aspect-ratio:1/1.2;padding:10px;display:flex;flex-direction:column;justify-content:flex-end;font-size:12px;font-weight:600}
+.sw small{font-weight:400;opacity:.8;direction:ltr;text-align:right}
+.type{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
+.type div{background:var(--cream);border-radius:18px;padding:16px}
+.type .a{font-family:var(--f-disp);font-size:34px;line-height:1}
+.type .b{font-size:17px}
+.rcovers{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;max-width:560px}
+.rc{position:relative;aspect-ratio:9/16;border-radius:16px;overflow:hidden}
+.rc img{width:100%;height:100%;object-fit:cover}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(46,38,32,.78),rgba(46,38,32,0) 55%)}
+.rc p{position:absolute;inset:auto 10px 14px;z-index:1;font-family:var(--f-disp);color:var(--paper);font-size:clamp(15px,2vw,21px);line-height:1.15;text-align:center}
+.rc small{position:absolute;top:10px;right:10px;z-index:1;font-size:10px;font-weight:700;letter-spacing:.06em;background:var(--paper);color:var(--olive);border-radius:999px;padding:2px 9px}
+
+.rgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
+.rgrid img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 18px 36px -22px rgba(46,38,32,.6)}
+@media (max-width:900px){.rgrid{grid-template-columns:repeat(3,1fr)}}
+
+/* landing */
+.lp{display:grid;grid-template-columns:2.1fr 1fr 1fr;gap:12px;align-items:start}
+.lp img{border-radius:16px;border:1px solid rgba(46,38,32,.1);width:100%}
+.btn{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;background:var(--ink);color:var(--paper);text-decoration:none;border-radius:999px;padding:8px 22px 8px 8px;font-weight:600;font-size:16px;transition:transform .5s var(--ease)}
+.btn i{width:34px;height:34px;border-radius:50%;background:rgba(247,242,234,.16);display:grid;place-items:center;font-style:normal;transition:transform .5s var(--ease)}
+.btn:hover i{transform:translateX(-4px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:14px;background:var(--cream);border-radius:999px;padding:4px 12px}
+.chips.warn span{background:rgba(165,84,58,.1);color:var(--warn)}
+
+/* reels */
+.chart{background:var(--cream);border-radius:26px;padding:20px;display:flex;flex-direction:column;gap:7px}
+.bar{display:grid;grid-template-columns:minmax(0,180px) 1fr 58px;gap:10px;align-items:center;font-size:13px}
+.bar .lab{color:var(--earth);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .trk{height:14px;background:rgba(46,38,32,.06);border-radius:7px;overflow:hidden}
+.bar .fill{display:block;height:100%;border-radius:7px;background:var(--sand)}
+.bar.col .fill{background:var(--olive)}
+.bar.cut .fill{background:repeating-linear-gradient(135deg,var(--olive) 0 8px,var(--earth) 8px 16px)}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:700;direction:ltr;text-align:left}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--earth);padding-bottom:4px}
+.legend i{display:inline-block;width:14px;height:10px;border-radius:3px;margin-left:6px;vertical-align:middle}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fact{background:var(--cream);border-radius:22px;padding:18px;display:flex;flex-direction:column;gap:6px;font-size:15px}
+.fact b{font-family:var(--f-disp);font-weight:400;font-size:24px;line-height:1.15}
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fmt{background:var(--paper);border:1px solid rgba(46,38,32,.1);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.fmt .n{font-size:12px;color:var(--olive);font-weight:700;letter-spacing:.1em}
+.fmt .hook{font-family:var(--f-disp);font-size:28px;line-height:1.15}
+.fmt p{font-size:14px;color:var(--earth)}
+.fmt.star{background:var(--olive);color:var(--paper);border-color:transparent}.fmt.star p,.fmt.star .n{color:var(--cream)}
+
+/* captions */
+.formula{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:var(--cream);border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:4px}
+.step b{font-family:var(--f-disp);font-weight:400;font-size:22px}
+.step span{font-size:14px;color:var(--earth)}
+.cap{white-space:pre-line;font-size:15px;line-height:1.65;background:var(--cream);border-radius:16px;padding:16px}
+.avoid{overflow-x:auto;border-radius:22px;background:var(--cream);padding:6px 12px}
+table{width:100%;border-collapse:collapse;font-size:15px;min-width:520px}
+th,td{text-align:right;padding:11px 8px;border-bottom:1px solid rgba(46,38,32,.1);vertical-align:top}
+th{font-size:12px;color:var(--olive);font-weight:700;letter-spacing:.06em}
+td s{color:var(--warn);text-decoration-thickness:1px}
+
+/* plan */
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.wk{background:var(--cream);border-radius:24px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.wk h3{font-size:24px}
+.wk ul{margin:0;padding:0 18px 0 0;display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--earth)}
+.end{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px;padding-top:24px;border-top:1px solid rgba(46,38,32,.12)}
+.end h2{font-size:clamp(30px,4vw,48px);max-width:22ch}
+.end .by{font-size:13px;color:var(--earth)}
+
+@media (max-width:900px){
+  .hero,.anno,.brandrow{grid-template-columns:1fr}
+  .hero .arch{max-width:420px;width:100%;justify-self:center}
+  .stats,.svcs,.formula{grid-template-columns:1fr 1fr}
+  .plan{grid-template-columns:1fr}
+  .bios,.formats,.facts{grid-template-columns:1fr}
+  .covers{grid-template-columns:repeat(3,1fr)}
+  .lp{grid-template-columns:1fr 1fr}.lp .wide{grid-column:1/-1}
+  .yoga{grid-template-columns:1fr 1fr}.yoga figure:first-child{grid-column:1/-1}
+}
+@media (max-width:600px){
+  body{font-size:16px}
+  .two,.opts{grid-template-columns:1fr 1fr}
+  .two.stackm{grid-template-columns:1fr}
+  .bar{grid-template-columns:104px 1fr 50px;gap:8px;font-size:12px}
+  .logos{grid-template-columns:1fr}
+}
+</style>
+<style>body{margin:0}[hidden]{display:none!important}</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="top">
+    <div class="logo">
+      <svg viewBox="0 0 84 118" fill="none"><path d="M6 114V42a36 36 0 0 1 72 0v72" stroke="#2e2620" stroke-width="4"/><circle cx="42" cy="72" r="13" fill="#857f60"/><path d="M6 114h72" stroke="#2e2620" stroke-width="4"/></svg>
+      <div><b>איב אוחיון</b><span>דוח נוכחות דיגיטלית</span></div>
+    </div>
+    <span class="by">הוכן עבורך על ידי אוראל לוי · דצמבר 2026</span>
+  </div>
+
+  <header class="hero">
+    <div>
+      <span class="eyebrow">האינסטגרם, התמונה, הדף והשפה</span>
+      <h1>לא צריך להמציא אותך מחדש. רק לתת לכל מה שאת כבר עושה <em>את המקום שמגיע לו.</em></h1>
+      <p class="lead">עברנו על 20 הרילים האחרונים שלך, על הפוסטים, הביו, ההיילייטס ומה שמופיע בגוגל. בדוח: מה המצב היום, איך הפרופיל ייראה אחרי סידור, תמונות פרופיל חדשות, שפה מותגית, דף נחיתה מוכן ושלושה צעדים להתחלה.</p>
+    </div>
+    <div>
+      <div class="arch"><img src="c2/y1_dancer.jpg" alt="איב בתנוחת הרקדנית בסטודיו עם מראות מקושתות"></div>
+      <p class="note">הדמיה שנוצרה מהתמונות שלך</p>
+    </div>
+  </header>
+
+  <section class="sec">
+    <span class="eyebrow">תמונת מצב</span>
+    <h2>איפה את עומדת היום</h2>
+    <div class="stats">
+      <div class="stat"><b>1,189</b><span>עוקבים · 228 פוסטים</span></div>
+      <div class="stat"><b><bdi dir="ltr">15–35</bdi></b><span>לייקים לפוסט, כ־3% מעורבות. טוב לגודל החשבון</span></div>
+      <div class="stat"><b>898</b><span>צפיות לריל שהעלית לבד (חציון של 14 רילים)</span></div>
+      <div class="stat dark"><b>19.4K</b><span>הריל הכי נצפה שלך: ערב נשים שעלה יחד עם המארחת</span></div>
+    </div>
+    <p class="lead">בתגובות כותבים לך ״השראה״, ״מאמנת שהיא חלום״, ״למה את הכי טובה במה שאת עושה״. האהבה כבר שם. מה שחסר זה שמי שנכנסת בפעם הראשונה תבין תוך שלוש שניות מה את עושה ואיך מזמינים אותך.</p>
+  </section>
+
+  <section class="heart">
+    <span class="eyebrow" style="color:var(--sand);border-color:rgba(201,180,157,.4);align-self:center">הלב של המותג</span>
+    <h2>אני יוצרת מרחבים שבהם אפשר לזוז, להרגיש ולהיפגש באמת. עם עצמנו, ועם מי שלצידנו.</h2>
+    <p>את עושה ארבעה דברים, והביו מספר רק על אחד. המשפט הזה מחבר את כולם: מפגש עם עצמנו על המזרן, מפגש של ילדים עם הגוף והמשחק, מפגש של נשים אחת עם השנייה, ומפגש עם הקרובות לך רגע לפני החופה. שם מותג לא צריך. השם שלך מספיק, כי ממליצים עלייך.</p>
+    <div class="svcs">
+      <article class="svc"><img src="c2/class.jpg" alt=""><div><h3>שיעורי יוגה</h3><q>שיעורי אשטנגה, ויניאסה פלואו</q><span class="st yes">מופיע בביו</span></div></article>
+      <article class="svc"><img src="c2/kids_split.jpg" alt=""><div><h3>יוגה לילדים</h3><q>בימי הולדת, אירועים או פשוט ביום שרוצים להפוך למיוחד, אני מגיעה ליצור אותו יחד איתם</q><span class="st no">לא מופיע בביו</span></div></article>
+      <article class="svc"><img src="c2/event_be.jpg" alt=""><div><h3>ערבי נשים</h3><q>תודה שביומיים הפקת אירוע חלומי</q><span class="st no">לא מופיע בביו</span></div></article>
+      <article class="svc"><img src="c2/bride_circle.jpg" alt=""><div><h3>לפני החופה</h3><q>ככה נראה ערב לפני חתונה כשעושים אותו קצת אחרת</q><span class="st no">לא מופיע בביו</span></div></article>
+    </div>
+    <span class="src">הציטוטים מהכיתובים שלך (5.9.26, 26.10.26) ומתגובה של מארחת ערב נשים</span>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">01 · הפרופיל היום</span>
+    <h2>מה רואים בשלוש השניות הראשונות</h2>
+    <div class="anno">
+      <div class="shot">
+        <img src="c2/profile_now.jpg" alt="הפרופיל של איב היום">
+        <span class="pin" style="right:12%;top:22%">1</span>
+        <span class="pin" style="right:27%;top:12%">2</span>
+        <span class="pin" style="right:66%;top:30%">3</span>
+        <span class="pin" style="right:44%;top:45%">4</span>
+        <span class="pin" style="right:30%;top:56%">5</span>
+        <span class="pin" style="right:44%;top:80%">6</span>
+      </div>
+      <ol class="issues">
+        <li><div><b>תמונת הפרופיל</b><span>הפנים קטנות, ושקית ורודה תופסת את רוב העיגול. בגודל של תגובה או סטורי כמעט לא רואים אותך.</span></div></li>
+        <li><div><b>השם: ״Eve ohayon״</b><span>אינסטגרם מחפש לפי השדה הזה. מי שמחפשת ״יוגה״ לא מגיעה אלייך דרכו.</span></div></li>
+        <li><div><b>הביו</b><span>פותח ב־״student״, מערבב אנגלית ועברית, ומזכיר רק שיעורים. אין ילדים, אין ערבי נשים ואין דרך להזמין.</span></div></li>
+        <li><div><b>הלינק</b><span>מוביל לקבוצת וואטסאפ של שיעורים. אמא שמחפשת יום הולדת או כלה לא רוצות להצטרף לקבוצה.</span></div></li>
+        <li><div><b>אין קטגוריה ואין כפתור יצירת קשר</b><span>בחשבון מקצועי מופיעים ״מדריכת יוגה״ וכפתור וואטסאפ מתחת לביו.</span></div></li>
+        <li><div><b>14 היילייטס בלי סדר</b><span>חמישה נקראים ״Highlights״, שלושה הם רק אימוג׳י, והכריכות אקראיות.</span></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">02 · אחרי סידור</span>
+    <h2>אותו פרופיל, עכשיו מספר הכל</h2>
+    <div class="two stackm">
+      <div class="shell"><div class="core">
+        <span class="tag now">היום</span>
+        <div class="ig">
+          <div class="row"><img class="av" src="c2/pp_now_full.jpg" alt=""><div><div class="nm">eveohayon_</div><div>Eve ohayon</div></div></div>
+          <div class="igbio">Yoga student &amp; instructor🧘
+• שיעורי אשטנגה, ויניאסה פלואו
+• חולקת את הדרך לזרימה פנימית
+אוהבת לאהוב</div>
+          <div class="lnk">chat.whatsapp.com/KtcAjVCAien2D0…</div>
+          <div class="btns"><span>עקבו</span><span>הודעה</span></div>
+          <img src="c2/highlights_now.jpg" alt="ההיילייטס היום" style="border-radius:10px">
+        </div>
+      </div></div>
+      <div class="shell"><div class="core cream">
+        <span class="tag new">אחרי</span>
+        <div class="ig">
+          <div class="row"><img class="av" src="c2/h1_wall_gpt.jpg" alt=""><div><div class="nm">eveohayon_</div><div>איב אוחיון | יוגה ואירועים</div><div class="cat">מדריכת יוגה</div></div></div>
+          <div class="igbio">יוצרת מרחבים לתנועה, הקשבה וחיבור
+מורה לאשטנגה וויניאסה
+יוגה לילדים | ערבי נשים | רגע לפני החתונה
+בואי ניפגש ↓</div>
+          <div class="lnk">🔗 eveohayon.co.il</div>
+          <div class="btns"><span>עקבו</span><span>הודעה</span><span>וואטסאפ</span></div>
+          <div class="hl">
+            <div><img src="c2/cg0.jpg" alt="">קצת עליי</div><div><img src="c2/cg1.jpg" alt="">שיעורי יוגה</div><div><img src="c2/cg2.jpg" alt="">יוגה לילדים</div><div><img src="c2/cg3.jpg" alt="">ערבי נשים</div><div><img src="c2/cg4.jpg" alt="">לפני החתונה</div><div><img src="c2/cg5.jpg" alt="">מילים שלכן</div>
+          </div>
+        </div>
+        <p class="small">כתובת האתר היא דוגמה. השם בעברית, הקטגוריה וכפתור הוואטסאפ מגיעים במעבר לחשבון מקצועי.</p>
+      </div></div>
+    </div>
+
+    <h3 style="font-size:32px;margin-top:20px">שלוש גרסאות לביו</h3>
+    <div class="bios">
+      <div class="bio rec"><div class="h"><b>01 · המומלצת</b><button class="copy" type="button" data-copy="b1">העתקה</button></div><pre id="b1">יוצרת מרחבים לתנועה, הקשבה וחיבור
+מורה לאשטנגה וויניאסה
+יוגה לילדים | ערבי נשים | רגע לפני החתונה
+בואי ניפגש ↓</pre><span class="small" style="color:var(--cream)">האיזון בין הרגש לעסק</span></div>
+      <div class="bio"><div class="h"><b>02 · אישית ורכה</b><button class="copy" type="button" data-copy="b2">העתקה</button></div><pre id="b2">לזוז. להרגיש. להיות ביחד.
+מורה ליוגה ויוצרת מפגשים לנשים ולילדים
+ערבים אישיים לפני החתונה
+כתבי לי ונכיר ↓</pre><span class="small">הכי קרובה לקול שלך</span></div>
+      <div class="bio"><div class="h"><b>03 · ברורה</b><button class="copy" type="button" data-copy="b3">העתקה</button></div><pre id="b3">מורה ליוגה | אשטנגה וויניאסה
+יוגה לילדים וימי הולדת
+הפקת ערבי נשים וערבים לפני חתונה
+אוהבת לאהוב
+לשיעורים ואירועים ↓</pre><span class="small">הכי ברורה למי שלא מכירה</span></div>
+    </div>
+    <p class="small">״student״ יוצאת מהביו, אבל הצד של התלמידה הנצחית נשאר בתוכן. ״אוהבת לאהוב״ נשארת כחתימה שלך, בסוף כיתובים ובדף.</p>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">03 · תמונת פרופיל</span>
+    <h2>אישה שהיית רוצה לפגוש</h2>
+    <p class="quote">״אישה שהיית רוצה לפגוש, לא אישה שהיית רוצה להיראות כמוה.״</p>
+    <p class="lead">ראש וכתפיים, גובה העיניים, מבט ישר לעדשה וחיוך קטן. אור חלון רך, רקע שקט בגווני המותג, חולצה פשוטה. שש אפשרויות, וליד כל אחת העיגול בגודל שבו רואים אותו בתגובות.</p>
+    <div class="opts">
+      <div class="opt"><div class="ph"><img src="c2/h1_wall.jpg" alt=""><span class="mini"><img src="c2/h1_wall.jpg" alt=""></span></div><b>1 · קיר טיח, חולצת זית</b><span>הכי נקייה. מתאימה לכל מקום.</span></div>
+      <div class="opt"><div class="ph"><img src="c2/h2_studio.jpg" alt=""><span class="mini"><img src="c2/h2_studio.jpg" alt=""></span></div><b>2 · בסטודיו, מול הקשתות</b><span>מספרת מיד שאת מורה ליוגה.</span></div>
+      <div class="opt"><div class="ph"><img src="c2/h3_garden.jpg" alt=""><span class="mini"><img src="c2/h3_garden.jpg" alt=""></span></div><b>3 · בצל של גינה</b><span>חמה וטבעית, אור של אחר הצהריים.</span></div>
+      <div class="opt"><div class="ph"><img src="c2/h4_sand.jpg" alt=""><span class="mini"><img src="c2/h4_sand.jpg" alt=""></span></div><b>4 · רקע חול, תדמית</b><span>הכי מקצועית, כמו בלינקדאין.</span></div>
+      <div class="opt"><div class="ph" style="outline:3px solid var(--olive);outline-offset:3px"><img src="c2/h1_wall_gpt.jpg" alt=""><span class="mini"><img src="c2/h1_wall_gpt.jpg" alt=""></span></div><b>5 · קיר טיח, חיוך רחב · מומלצת</b><span>פחות תדמיתית ויותר אנושית. הכי קרובה לחיוך שלך.</span></div>
+      <div class="opt"><div class="ph"><img src="c2/h2_studio_gpt.jpg" alt=""><span class="mini"><img src="c2/h2_studio_gpt.jpg" alt=""></span></div><b>6 · סטודיו מואר</b><span>ספונטנית יותר, פחות פורמלית.</span></div>
+    </div>
+    <h3 style="font-size:32px;margin-top:16px">גרסאות יוגה</h3>
+    <p class="muted">לתמונת פרופיל עדיפות פנים ברורות. את התנוחות האלה כדאי לשים בראש הדף, בפוסט נעוץ ובכריכות.</p>
+    <div class="yoga">
+      <figure style="--ar:16/9"><img src="c2/y1_dancer.jpg" alt=""><figcaption>תנוחת הרקדנית, בסטודיו עם המראות המקושתות</figcaption></figure>
+      <figure style="--ar:16/9"><img src="c2/y2_kineret.jpg" alt=""><figcaption>פלאנק צידי על דק מול הכנרת, בשקיעה</figcaption></figure>
+      <figure style="--ar:4/5"><img src="c2/y3_crow.jpg" alt=""><figcaption>תרגול בגינה, בוקר</figcaption></figure>
+    </div>
+    <p class="small">כל התמונות בחלק הזה הן הדמיות שנוצרו מהתמונות שלך, כהצעה בלבד. אם משהו לא מרגיש כמוך, מוותרים עליו. אפשר גם לצלם בהשראתן. בדף הנחיתה יש רק תמונות וסרטונים אמיתיים שלך.</p>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">04 · היילייטס</span>
+    <h2>שישה עיגולים שהם תפריט של העסק</h2>
+    <p class="lead">כל עיגול עונה על שאלה שלקוחה שואלת לפני שהיא כותבת לך. איורי קו פשוטים, כאילו נוצרו ביד אחת, בחמשת הגוונים של המותג. השם מופיע מתחת לעיגול, אז אין צורך בטקסט בתוכו.</p>
+    <div class="shell"><div class="core">
+      <span class="tag">כיוון א׳ · קו עדין</span>
+      <div class="covers">
+        <figure><img src="c2/cn0.jpg" alt="">קצת עליי</figure><figure><img src="c2/cn1.jpg" alt="">שיעורי יוגה</figure><figure><img src="c2/cn2.jpg" alt="">יוגה לילדים</figure><figure><img src="c2/cn3.jpg" alt="">ערבי נשים</figure><figure><img src="c2/cn4.jpg" alt="">לפני החתונה</figure><figure><img src="c2/cn5.jpg" alt="">מילים שלכן</figure>
+      </div>
+    </div></div>
+    <div class="shell"><div class="core">
+      <span class="tag new">כיוון ב׳ · מומלץ: קו בולט, קריא יותר בגודל קטן</span>
+      <div class="covers">
+        <figure><img src="c2/cg0.jpg" alt="">קצת עליי</figure><figure><img src="c2/cg1.jpg" alt="">שיעורי יוגה</figure><figure><img src="c2/cg2.jpg" alt="">יוגה לילדים</figure><figure><img src="c2/cg3.jpg" alt="">ערבי נשים</figure><figure><img src="c2/cg4.jpg" alt="">לפני החתונה</figure><figure><img src="c2/cg5.jpg" alt="">מילים שלכן</figure>
+      </div>
+    </div></div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">05 · שפה מותגית</span>
+    <h2>קשת, שמש, וחמישה גוונים</h2>
+    <p class="lead">הסמל הוא קשת, כמו המראות בסטודיו שבו את מלמדת: מרחב שנכנסים אליו. בתוכו שמש קטנה. האחידות תבוא מהגופן, מהצילום ומהשפה, לא מפילטר שמוחק את הצבעים האמיתיים של האירועים שלך.</p>
+    <div class="brandrow">
+      <div class="logos">
+        <div class="lg l"><svg viewBox="0 0 84 118" fill="none"><path d="M6 114V42a36 36 0 0 1 72 0v72" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="72" r="13" fill="#857f60"/><path d="M6 114h72" stroke="currentColor" stroke-width="3"/></svg><div class="wm"><b>Eve Ohayon</b><span>איב אוחיון</span></div></div>
+        <div class="lg d"><svg viewBox="0 0 84 118" fill="none"><path d="M6 114V42a36 36 0 0 1 72 0v72" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="72" r="13" fill="#c9b49d"/><path d="M6 114h72" stroke="currentColor" stroke-width="3"/></svg><div class="wm"><b>Eve Ohayon</b><span>איב אוחיון</span></div></div>
+        <div class="lg o"><svg viewBox="0 0 84 118" fill="none"><path d="M6 114V42a36 36 0 0 1 72 0v72" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="72" r="13" fill="#f0e8db"/><path d="M6 114h72" stroke="currentColor" stroke-width="3"/></svg><div class="wm"><b>Eve Ohayon</b><span>איב אוחיון</span></div></div>
+        <div class="lg s"><svg viewBox="0 0 84 118" fill="none" style="width:64px;height:90px"><path d="M6 114V42a36 36 0 0 1 72 0v72" stroke="currentColor" stroke-width="3"/><circle cx="42" cy="72" r="13" fill="#695747"/><path d="M6 114h72" stroke="currentColor" stroke-width="3"/></svg></div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px">
+        <div class="palette">
+          <div class="sw" style="background:#f0e8db">שמנת<small>#F0E8DB</small></div>
+          <div class="sw" style="background:#c9b49d">חול<small>#C9B49D</small></div>
+          <div class="sw" style="background:#a6a58b">מרווה<small>#A6A58B</small></div>
+          <div class="sw" style="background:#857f60;color:#f7f2ea">זית<small>#857F60</small></div>
+          <div class="sw" style="background:#695747;color:#f7f2ea">אדמה<small>#695747</small></div>
+        </div>
+        <div class="type">
+          <div><span class="a">Bellefair</span><p class="small">כותרות. עברית ואנגלית, דק ואוורירי.</p></div>
+          <div><span class="b">Assistant</span><p class="small">טקסט רץ, כפתורים וכתוביות.</p></div>
+        </div>
+      </div>
+    </div>
+    <h3 style="font-size:30px;margin-top:10px">כריכות לרילים</h3>
+    <p class="muted">שורה קטנה עם שם הקטגוריה, ומתחתיה כותרת גדולה שעובדת גם לבד. הטקסט נשאר מחוץ לאזורים שאינסטגרם מסתיר (למעלה, למטה וליד הכפתורים), כך שהוא נשאר שלם גם בגריד, שחותך את הכריכה ל־4:5.</p>
+    <div class="rgrid">
+      <img src="c2/rc1.jpg" alt="כריכה: לא גמישה? בואי."><img src="c2/rc2.jpg" alt="כריכה: שחררי רגע את הכתפיים."><img src="c2/rc3.jpg" alt="כריכה: הילדים לא קראו את התוכנית."><img src="c2/rc4.jpg" alt="כריכה: זה רק אירוע קטן."><img src="c2/rc5.jpg" alt="כריכה: כלה אחת. שלוש חברות."><img src="c2/rc6.jpg" alt="כריכה: מורה. ועדיין תלמידה.">
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">06 · דף נחיתה</span>
+    <h2>הסיבה שגוגל לא מכיר אותך</h2>
+    <p class="lead">חיפשנו ״איב אוחיון יוגה״ וגם באנגלית: אין אתר, אין דף עסק ואין פרופיל נוסף. בלי דף, הורה שמחפש ״יוגה לילדים ליום הולדת״ לא יגיע אלייך. בנינו לך דף שלם בשפה החדשה, רק עם תמונות וסרטונים אמיתיים שלך.</p>
+    <div class="lp">
+      <img class="wide" src="c2/lp_desk.jpg" alt="ראש דף הנחיתה במחשב">
+      <img src="c2/lp_mob_s.jpg" alt="דף הנחיתה בטלפון">
+      <img src="c2/lp_mob2_s.jpg" alt="רצועת הכנרת בדף הנחיתה בטלפון">
+    </div>
+    <a class="btn" href="landing/index.html" target="_blank" rel="noopener">לפתוח את הדף המלא <i>←</i></a>
+    <div class="two stackm">
+      <div class="shell"><div class="core">
+        <b>מה יש בדף</b>
+        <div class="chips"><span>סרטון אמיתי שלך בתוך הקשת</span><span>״לפעמים צריך לעצור כדי להתחיל לזוז״</span><span>קשת אחת, ארבעה עולמות, נפתחת למסך מלא</span><span>היי, אני איב</span><span>ארבעה פרקים, כל אחד בעיצוב משלו</span><span>״זה רק אירוע קטן״ עם סרטון הכנות</span><span>מילים שלכן, עם הקשר</span><span>שאלות נפוצות</span><span>טופס פנייה</span><span>וואטסאפ עם הודעה מוכנה לכל שירות</span><span>תפריט נגישות</span><span>מדיניות פרטיות, תקנון, הצהרת נגישות, עוגיות</span></div>
+      </div></div>
+      <div class="shell"><div class="core">
+        <b>מה צריך ממך כדי לעלות לאוויר</b>
+        <div class="chips warn"><span>מספר וואטסאפ</span><span>מייל</span><span>איפה מתקיימים השיעורים</span><span>אזורי הגעה לאירועים</span><span>גילאי הילדים</span><span>אישור להמלצות</span><span>פרטי העסק לדפים המשפטיים</span><span>כתובת לאתר</span></div>
+        <p class="small">כותרת הדף בגוגל: ״איב אוחיון | שיעורי יוגה, יוגה לילדים והפקת ערבי נשים״. עיר מוסיפים רק כשברור איפה את נותנת שירות. את הדפים המשפטיים כדאי שעורך דין יעבור עליהם לפני העלייה.</p>
+      </div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">07 · רילים</span>
+    <h2>כשאת יוצרת יחד, יותר אנשים רואים אותך.</h2>
+    <p class="lead">חציון הצפיות ברילים שעלו בשיתוף עם חשבון נוסף גבוה כמעט פי שלושה מהרילים שעלו לבד. זה מצביע על הזדמנות, לא מוכיח סיבה.</p>
+    <div class="chart" id="chart">
+      <div class="legend"><span><i style="background:var(--olive)"></i>עלה יחד עם חשבון נוסף</span><span><i style="background:var(--sand)"></i>עלה לבד</span><span><i style="background:repeating-linear-gradient(135deg,var(--olive) 0 4px,var(--earth) 4px 8px)"></i>הפס נחתך, המספר אמיתי</span></div>
+    </div>
+    <div class="facts">
+      <div class="fact"><b>2,680 מול 898</b>חציון הצפיות של 6 שיתופי הפעולה, מול 14 רילים שעלו לבד. כל אירוע שאת מפיקה הוא הזדמנות לקולאב עם המארחת, המקום והספקיות.</div>
+      <div class="fact"><b>הריל האחרון: 5 בספטמבר</b>מאז עלו רק תמונות. רילים הם הדרך העיקרית שבה אינסטגרם מציג אותך למי שעוד לא עוקבת.</div>
+      <div class="fact"><b>חסר הקול שלך</b>ברוב הרילים רואים מה את עושה, אבל לא שומעים אותך. הכתיבה שלך טובה. כדאי שתגידי אותה למצלמה.</div>
+    </div>
+    <h3 style="font-size:32px;margin-top:10px">שישה פורמטים קבועים</h3>
+    <div class="formats">
+      <div class="fmt"><span class="n">01 · יוגה בלי להוכיח</span><p class="hook">״לא גמישה? בואי.״</p><p>מדברת למצלמה, ואחר כך תרגול קבוצתי עם אפשרויות קלות. מוריד את הפחד של מתחילות.</p></div>
+      <div class="fmt"><span class="n">02 · רגע אחד של תרגול</span><p class="hook">״רגע. איפה הכתפיים שלך?״</p><p>תנועה קטנה או נשימה שהצופה עושה יחד איתך עכשיו. סרטון ששומרים.</p></div>
+      <div class="fmt"><span class="n">03 · ילדים</span><p class="hook">״הם לא קראו את התוכנית שלי.״</p><p>ההכנות המסודרות, ואז הרגעים שבהם הילדים מפתיעים ואת זורמת איתם. בונה אמון אצל הורים.</p></div>
+      <div class="fmt star"><span class="n">04 · מאחורי השקט · החזק ביותר</span><p class="hook">״זה רק אירוע קטן.״</p><p>סידורים, טלפונים, ספקיות, ובסוף רגע השקט של המשתתפות. יכול להפוך לסדרה שמזוהה איתך.</p></div>
+      <div class="fmt"><span class="n">05 · הלילה שלפני</span><p class="hook">״היא ביקשה ערב שקט.״</p><p>תרגול משותף, משחק שאלות, נרות וברכות. מראה שלא כל ערב לפני חתונה צריך להיות מסיבה.</p></div>
+      <div class="fmt"><span class="n">06 · גם אני תלמידה</span><p class="hook">״אני עדיין לומדת.״</p><p>מדברת למצלמה על משהו שלמדת מתרגול, מילדים או מאירוע. מחזק את מי שמאחורי המותג.</p></div>
+    </div>
+    <p class="small">כתוביות, סאונד אמיתי מהמפגש, צחוק ושתיקות. לא לכסות כל סרטון בפסנתר מרגש.</p>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">08 · כיתובים ודיבור ללקוחות</span>
+    <h2>מחשבה, רגע, משמעות, הזמנה</h2>
+    <p class="lead">בערך חצי מהכיתובים שלך הם אימוג׳י אחד או שורה אחת, ומעט מאוד מהם מזמינים לפנות אלייך. לא כל כיתוב צריך להיות ארוך, אבל כיתוב שמציג שירות צריך להבהיר שאפשר להזמין.</p>
+    <div class="formula">
+      <div class="step"><b>מחשבה שעוצרת</b><span>משפט אישי, שאלה או הבחנה לא צפויה</span></div>
+      <div class="step"><b>רגע אמיתי</b><span>משהו שקרה, שראית או הרגשת</span></div>
+      <div class="step"><b>משמעות</b><span>מה הרגע הזה מספר על הדרך שלך</span></div>
+      <div class="step"><b>הזמנה</b><span>פעולה אחת, בשפה אנושית</span></div>
+    </div>
+    <div class="two stackm">
+      <div class="shell"><div class="core">
+        <span class="tag now">ריל שיעור, 1,230 צפיות · היום: 🧘</span>
+        <div class="cap">לא כל יום אנחנו מגיעות למזרן באותה הדרך.
+
+לפעמים יש כוח.
+לפעמים פחות.
+לפעמים לוקח לנו קצת זמן להגיע באמת, גם אחרי שכבר הגענו.
+
+וזה אחד הדברים שאני אוהבת ביוגה.
+האפשרות לפגוש את עצמי בדיוק כמו שאני באותו יום.
+
+אם בא לך לתרגל איתי, כתבי לי ואספר לך על השיעורים שלי 🤍</div>
+      </div></div>
+      <div class="shell"><div class="core">
+        <span class="tag new">ריל ילדים · הפתיחה שלך נשארת</span>
+        <div class="cap">הייתי מגיעה עם תוכנית מסודרת.
+
+ואז היו מגיעים הילדים.
+והם היו מזכירים לי בכל פעם מחדש שהם לא קראו את התוכנית שלי.
+
+שיש להם רעיונות משלהם.
+שהם רוצים לזוז, לשחק, לשאול.
+ולפעמים גם לעשות בדיוק את ההפך ממה שתכננתי.
+
+ואיזה כיף שיש לי את האפשרות להקשיב להם.
+
+אם בא לכם ליצור לילדים שלכם יום הולדת קצת אחר, או מפגש שיש בו תנועה, משחק וסקרנות, אני מגיעה ליצור אותו יחד איתם.
+
+מוזמנים לכתוב לי ונחשוב יחד מה יתאים להם 🤍</div>
+      </div></div>
+    </div>
+    <h3 style="font-size:30px;margin-top:10px">מילון המותג</h3>
+    <div class="avoid">
+      <table>
+        <thead><tr><th>במקום</th><th>למה</th><th>אומרים</th></tr></thead>
+        <tbody>
+          <tr><td><s>מסע אל האני האמיתי שלך</s></td><td>מופשט ושחוק</td><td>רגע להקשיב לעצמך</td></tr>
+          <tr><td><s>חוויה נשית מעצימה ובלתי נשכחת</s></td><td>נשמע כמו מודעה</td><td>ערב שהוא שלכן</td></tr>
+          <tr><td><s>הגוף יודע את הדרך לריפוי</s></td><td>הבטחה שאי אפשר לגבות</td><td>להקשיב למה שהגוף מביא היום</td></tr>
+          <tr><td><s>יום הולדת קסום וייחודי</s></td><td>כל מפעיל ילדים כותב ככה</td><td>יום הולדת עם תנועה, משחק ודמיון</td></tr>
+          <tr><td><s>שרייני מקום עכשיו!</s></td><td>לחץ שלא מתאים לקול שלך</td><td>כתבי לי ונמצא זמן להיפגש</td></tr>
+          <tr><td><s>מפיקה חוויות בוטיק</s></td><td>מנסה להישמע יוקרתית</td><td>אני יוצרת ומפיקה ערבי נשים</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="small">״מרחב״, ״חיבור״ ו״הקשבה״ שייכות לשפה שלך, אבל אם הן בכל כיתוב הן מתרוקנות. במקומן: פרטים ממשיים. שלוש מלוות, נרות, משחק שאלות, 17 משימות מאחורי הקלעים.</p>
+  </section>
+
+  <section class="sec">
+    <span class="eyebrow">09 · מה עושים עכשיו</span>
+    <h2>שלושה צעדים</h2>
+    <div class="plan">
+      <div class="wk"><h3>השבוע · הפרופיל</h3><ul><li>שם וביו חדשים</li><li>חשבון מקצועי עם כפתור וואטסאפ</li><li>תמונת פרופיל חדשה</li><li>ששת ההיילייטס</li></ul></div>
+      <div class="wk"><h3>החודש · הדף</h3><ul><li>משלימים את הפרטים החסרים</li><li>הדף עולה לאוויר ונכנס לביו</li><li>פרופיל עסק בגוגל</li></ul></div>
+      <div class="wk"><h3>מכאן והלאה · רילים</h3><ul><li>שלושה רילים בשבוע מתוך ששת הפורמטים</li><li>קולאב בכל אירוע שאת מפיקה</li><li>בודקים פעם בחודש: פניות, לא רק לייקים</li></ul></div>
+    </div>
+  </section>
+
+  <footer class="end">
+    <svg viewBox="0 0 84 118" fill="none" style="width:34px;height:48px"><path d="M6 114V42a36 36 0 0 1 72 0v72" stroke="#2e2620" stroke-width="3"/><circle cx="42" cy="72" r="13" fill="#857f60"/><path d="M6 114h72" stroke="#2e2620" stroke-width="3"/></svg>
+    <h2>לפעמים על מזרן. לפעמים עם ילדים. לפעמים במעגל נשים. לפעמים עם כלה ושלוש חברות.</h2>
+    <p class="muted">הכל כבר קיים. עכשיו רק צריך לתת לו חלון.</p>
+    <span class="by">הוכן על ידי אוראל לוי · יצירת תוכן והפקות AI · ‎@leviorel‎</span>
+  </footer>
+</div>
+
+<script>
+(function(){
+  var data=[["ערב נשים · 28.7.26",19400,1],["אמבטיית פרחים · 10.8.25",3507,1],["״איב שלנו״ · 11.8.25",3018,1],["אתגר ברחוב · 23.3.26",2343,1],["״שטוב לך איתך״ · 1.7.26",1578,0],["״אומץ בשבילי״ · 5.9.26",1515,0],["ג׳קוזי · 31.12.25",1376,0],["אקרו בגינה · 18.11.25",1260,0],["שיעור 🧘 · 26.7.25",1230,0],["קערות צליל · 13.9.25",1150,1],["מול המים · 20.9.25",1012,0],["17 משימות · 17.8.26",904,0],["שוואסנה · 25.9.25",891,0],["אקרו ״כיף שכיף״ · 7.3.26",795,0],["יוגה לילדים · 8.7.26",747,0],["תיעוד ערב · 29.7.26",719,1],["״להיות בתוך חוויה״ · 11.9.25",710,0],["יוגת בוקר בטבע · 6.6.26",643,0],["יוגה לילדים · 5.9.26",475,0],["בלי כיתוב · 14.8.25",340,0]];
+  var max=3800,box=document.getElementById('chart');
+  data.forEach(function(d){var cut=d[1]>max,row=document.createElement('div');row.className='bar'+(d[2]?' col':'')+(cut?' cut':'');
+    var l=document.createElement('span');l.className='lab';l.textContent=d[0];var t=document.createElement('span');t.className='trk';var f=document.createElement('span');f.className='fill';f.style.width=(Math.min(d[1],max)/max*100)+'%';t.appendChild(f);
+    var v=document.createElement('span');v.className='v';v.textContent=d[1]>=10000?(d[1]/1000).toFixed(1)+'K':d[1].toLocaleString('en-US');row.appendChild(l);row.appendChild(t);row.appendChild(v);box.appendChild(row);});
+  document.querySelectorAll('[data-copy]').forEach(function(b){b.addEventListener('click',function(){var el=document.getElementById(b.dataset.copy),txt=el.textContent;
+    function sel(){var r=document.createRange();r.selectNodeContents(el);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='מסומן, אפשר להעתיק';}
+    try{navigator.clipboard.writeText(txt).then(function(){b.textContent='הועתק';setTimeout(function(){b.textContent='העתקה'},1600)},sel)}catch(e){sel()}});});
+})();
+</script>
+
+</body>
+</html>
